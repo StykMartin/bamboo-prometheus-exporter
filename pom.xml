@@ -120,6 +120,18 @@
     </pluginRepositories>
 
     <build>
+        <pluginManagement>
+            <plugins>
+                <!-- Used by GitHub's dependency submission. Bamboo provides the "provided" dependencies, so leave them out of Dependabot alerts. -->
+                <plugin>
+                    <groupId>com.github.ferstl</groupId>
+                    <artifactId>depgraph-maven-plugin</artifactId>
+                    <configuration>
+                        <classpathScope>runtime</classpathScope>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
         <plugins>
             <plugin>
                 <groupId>com.atlassian.maven.plugins</groupId>
