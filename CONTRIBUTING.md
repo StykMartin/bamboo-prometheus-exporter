@@ -41,6 +41,16 @@ atlas-mvn spotless:apply
 - Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages (`feat:`, `fix:`, `chore:`, …).
 - Make sure `atlas-mvn verify` passes locally.
 
+## Releasing
+
+Releases are cut by maintainers from an up-to-date `master`, on Java 21:
+
+```sh
+atlas-mvn release:prepare -DreleaseVersion=X.Y.Z -DdevelopmentVersion=X.Y.Z-SNAPSHOT
+```
+
+This runs the build, commits the versions, and pushes `master` and the `vX.Y.Z` tag. The tag starts the release workflow, which publishes the jar on GitHub. `release:perform` is not needed.
+
 ## Reporting issues
 
 Open an issue at https://github.com/StykMartin/bamboo-prometheus-exporter/issues with the Bamboo version, plugin version, and steps to reproduce.

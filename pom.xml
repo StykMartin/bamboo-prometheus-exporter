@@ -25,7 +25,7 @@
     <scm>
         <connection>scm:git:https://github.com/StykMartin/bamboo-prometheus-exporter.git</connection>
         <developerConnection>scm:git:git@github.com:StykMartin/bamboo-prometheus-exporter.git</developerConnection>
-        <tag>v2.4.0</tag>
+        <tag>HEAD</tag>
         <url>https://github.com/StykMartin/bamboo-prometheus-exporter</url>
     </scm>
 
@@ -147,9 +147,7 @@
                         <Atlassian-Plugin-Key>${atlassian.plugin.key}</Atlassian-Plugin-Key>
                         <Spring-Context>*</Spring-Context>
                         <Export-Package />
-                        <Import-Package>org.springframework.osgi.*;resolution:="optional",
-                            org.eclipse.gemini.blueprint.*;resolution:="optional",
-                            *;resolution:="optional"</Import-Package>
+                        <Import-Package>*;resolution:="optional"</Import-Package>
                     </instructions>
                 </configuration>
             </plugin>
@@ -175,6 +173,8 @@
                 <version>3.3.1</version>
                 <configuration>
                     <tagNameFormat>v@{project.version}</tagNameFormat>
+                    <scmReleaseCommitComment>chore: release @{releaseLabel}</scmReleaseCommitComment>
+                    <scmDevelopmentCommitComment>chore: begin next development iteration</scmDevelopmentCommitComment>
                     <pushChanges>true</pushChanges>
                     <localCheckout>true</localCheckout>
                     <preparationGoals>clean verify</preparationGoals>

@@ -71,7 +71,7 @@ jobs:
         run: echo "$GITHUB_WORKSPACE/opt/atlassian-plugin-sdk/bin" >> "$GITHUB_PATH"
 
       - name: Package plugin
-        run: atlas-package ${{ matrix.args }}
+        run: atlas-mvn -B -ntp verify ${{ matrix.args }}
 
       - name: Upload plugin artifact
         if: matrix.bamboo == 12
