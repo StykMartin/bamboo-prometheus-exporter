@@ -15,7 +15,20 @@ concurrency:
 
 jobs:
   build:
+    name: Bamboo ${{ matrix.bamboo }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Builds the released jar, using bamboo.version from pom.xml.
+          - bamboo: 12
+            java: '21'
+            args: ''
+          # Compatibility check only. Bamboo 13 classes need JDK 25 to compile against.
+          - bamboo: 13
+            java: '25'
+            args: -Dbamboo.version=13.0.3
     timeout-minutes: 20
     permissions:
       contents: read
@@ -28,18 +41,19 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up JDK 21
+      - name: Set up JDK ${{ matrix.java }}
         uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: ${{ matrix.java }}
 
       - name: Cache Maven repository
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.m2/repository
-          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          key: maven-${{ runner.os }}-bamboo${{ matrix.bamboo }}-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
+            maven-${{ runner.os }}-bamboo${{ matrix.bamboo }}-
             maven-${{ runner.os }}-
 
       - name: Cache Atlassian Plugin SDK
@@ -57,9 +71,10 @@ jobs:
         run: echo "$GITHUB_WORKSPACE/opt/atlassian-plugin-sdk/bin" >> "$GITHUB_PATH"
 
       - name: Package plugin
-        run: atlas-package
+        run: atlas-package ${{ matrix.args }}
 
       - name: Upload plugin artifact
+        if: matrix.bamboo == 12
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: prom-bamboo-exporter

@@ -4,7 +4,7 @@ Thanks for your interest in improving the Prometheus exporter for Bamboo.
 
 ## Prerequisites
 
-- Java 21
+- Java 21 (Java 25 to run or compile against Bamboo 13)
 - Atlassian Plugin SDK — see `setup-atlassian-sdk.sh` for a one-shot installer
 
 ## Build and test
@@ -18,6 +18,14 @@ To run a Bamboo instance with the plugin loaded:
 ```sh
 atlas-debug
 ```
+
+This starts Bamboo 12, which does not run on Java 25. To try the plugin on Bamboo 13, switch to Java 25 and run:
+
+```sh
+atlas-debug -Dbamboo.run.version=13.0.3
+```
+
+The plugin is still compiled against Bamboo 12, so the same jar works on both versions.
 
 ## Code style
 

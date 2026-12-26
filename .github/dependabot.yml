@@ -12,3 +12,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Compile against Bamboo 12 so that one jar works on both 12 and 13.
+      - dependency-name: "com.atlassian.bamboo:*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "com.atlassian.plugin:atlassian-spring-scanner-*"
+        update-types: ["version-update:semver-major"]
