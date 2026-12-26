@@ -28,6 +28,7 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 @BambooComponent
 public class MetricCollectorImpl extends Collector implements MetricCollector, InitializingBean, DisposableBean {
 	private static final Logger log = LoggerFactory.getLogger(MetricCollectorImpl.class);
+	private static final double[] BUILD_DURATION_BUCKETS_SECONDS = {10, 30, 60, 120, 300, 600, 1200, 1800, 3600, 7200};
 
 	private final CollectorRegistry registry;
 	private final BambooLicenseManager bambooLicenseManager;
@@ -61,7 +62,7 @@ public class MetricCollectorImpl extends Collector implements MetricCollector, I
 			.help("Finished Builds Count").labelNames("state").create();
 
 	private final Histogram finishedBuildsDuration = Histogram.build().name("bamboo_build_duration_seconds")
-			.help("Finished Builds Duration in seconds").create();
+			.help("Finished Builds Duration in seconds").buckets(BUILD_DURATION_BUCKETS_SECONDS).create();
 
 	private final Counter canceledBuildsCounter = Counter.build().name("bamboo_canceled_build_count")
 			.help("Canceled Builds Count").create();
